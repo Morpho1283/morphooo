@@ -4,7 +4,7 @@ Usage : python3 build.py   (nécessite node + playwright)"""
 import re, math, random, subprocess, pathlib
 root = pathlib.Path(__file__).parent
 
-def wave(w, h, n, seed=1, color="#083F91", op=1, mode="c", gap=0.45, amp=1.0, fade=0):
+def wave(w, h, n, seed=1, color="#00448A", op=1, mode="c", gap=0.45, amp=1.0, fade=0):
     r = random.Random(seed); bw = w / (n + (n - 1) * gap); out = []
     for i in range(n):
         t = i / max(n - 1, 1)
@@ -20,7 +20,7 @@ def sub(m):
     a = m.group(1).split()
     w, h, n, seed = int(a[0]), int(a[1]), int(a[2]), int(a[3])
     kw = dict(x.split("=") for x in a[4:])
-    return wave(w, h, n, seed, kw.get("c", "#083F91"), float(kw.get("o", 1)), kw.get("m", "c"),
+    return wave(w, h, n, seed, kw.get("c", "#00448A"), float(kw.get("o", 1)), kw.get("m", "c"),
                 float(kw.get("g", .45)), float(kw.get("a", 1)), float(kw.get("f", 0)))
 
 html = re.sub(r"\{\{W ([^}]*)\}\}", sub, (root / "src/template.html").read_text(encoding="utf-8"))
